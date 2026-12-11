@@ -90,79 +90,65 @@ renderFeaturedProjects();
 // 4. Interactive Tech Stack
 const STACK_ITEMS = [
   {
+    name: 'Python & Flask',
+    category: 'Backend',
+    level: 85,
+    exp: 'Уверенный',
+    desc: 'Создание веб-приложений и интернет-магазинов на Flask с авторизацией, админкой, корзиной и загрузкой файлов.',
+  },
+  {
     name: 'HTML5 & CSS3',
     category: 'Frontend',
-    level: 96,
-    exp: '4+ года',
-    desc: 'Семантическая вёрстка, CSS Grid/Flexbox, кастомные анимации, адаптив и glassmorphism-интерфейсы.',
-  },
-  {
-    name: 'JavaScript / TS',
-    category: 'Frontend',
-    level: 94,
-    exp: '4 года',
-    desc: 'Модульный ES6+, строгая типизация TypeScript, оптимизация рендеринга и работа с Web APIs.',
-  },
-  {
-    name: 'React & Next.js',
-    category: 'Frontend',
-    level: 92,
-    exp: '3.5 года',
-    desc: 'SPA и SSR приложения, кастомные хуки, управление состоянием и высокая производительность.',
-  },
-  {
-    name: 'Vue 3',
-    category: 'Frontend',
-    level: 85,
-    exp: '2 года',
-    desc: 'Composition API, Pinia, реактивные панели управления и интерактивные дашборды.',
-  },
-  {
-    name: 'Node.js & Express',
-    category: 'Backend',
-    level: 88,
-    exp: '3 года',
-    desc: 'REST и WebSocket API, авторизация JWT/OAuth, очереди задач и интеграция платёжных систем.',
-  },
-  {
-    name: 'Python & FastAPI',
-    category: 'Backend',
-    level: 86,
-    exp: '2.5 года',
-    desc: 'Асинхронные микросервисы, Telegram-боты на Aiogram, парсеры и серверная логика.',
-  },
-  {
-    name: 'PostgreSQL & Redis',
-    category: 'Backend',
-    level: 82,
-    exp: '3 года',
-    desc: 'Проектирование схем БД, индексация сложных запросов и кэширование высоконагруженных данных.',
-  },
-  {
-    name: 'LLM / OpenAI API',
-    category: 'AI & Tools',
     level: 90,
-    exp: '2 года',
-    desc: 'Внедрение AI-ассистентов, RAG-поиск по документам, генерация контента и автоматизация.',
+    exp: 'Уверенный',
+    desc: 'Семантическая вёрстка, CSS Grid/Flexbox, адаптивный дизайн, анимации и glassmorphism-интерфейсы.',
   },
   {
-    name: 'Figma & UI/UX',
-    category: 'AI & Tools',
-    level: 87,
-    exp: '3.5 года',
-    desc: 'Прототипирование, дизайн-системы, микроанимации и продуманные пользовательские сценарии.',
+    name: 'JavaScript (ES6+)',
+    category: 'Frontend',
+    level: 82,
+    exp: 'Практика',
+    desc: 'Модульный нативный JS, работа с DOM, localStorage, фильтрация, валидация форм и интерактивные виджеты.',
   },
   {
-    name: 'Docker & Git',
+    name: 'SQLite & SQL',
+    category: 'Backend',
+    level: 78,
+    exp: 'Практика',
+    desc: 'Проектирование реляционных таблиц, хранение пользователей, товаров и заказов для Flask-приложений.',
+  },
+  {
+    name: 'AI & Вайб-кодинг',
     category: 'AI & Tools',
+    level: 88,
+    exp: 'Ежедневно',
+    desc: 'Использование современных AI-инструментов для быстрого прототипирования, рефакторинга и тестирования кода.',
+  },
+  {
+    name: 'Git & GitHub',
+    category: 'AI & Tools',
+    level: 80,
+    exp: 'Практика',
+    desc: 'Ведение репозиториев, история коммитов, ветвление и публикация открытых проектов на GitHub.',
+  },
+  {
+    name: 'UI/UX и прототипы',
+    category: 'Frontend',
     level: 84,
-    exp: '3 года',
-    desc: 'Контейнеризация окружений, CI/CD пайплайны и аккуратная командная работа с кодом.',
+    exp: 'Практика',
+    desc: 'Продуманная структура страниц, тёмная/светлая темы, микроанимации и удобные пользовательские сценарии.',
+  },
+  {
+    name: 'Telegram-боты',
+    category: 'AI & Tools',
+    level: 75,
+    exp: 'Учебные проекты',
+    desc: 'Разработка ботов на Python и интеграция с внешними API для автоматизации задач.',
   },
 ];
 
 let activeStackCategory = 'Все';
-let selectedStackName = STACK_ITEMS[1].name;
+let selectedStackName = STACK_ITEMS[0].name;
 
 function updateStackDetail(item) {
   document.getElementById('stack-detail-cat').textContent = item.category;

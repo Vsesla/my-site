@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'portfolio_projects_v1';
+const STORAGE_KEY = 'portfolio_projects_v2';
 
 export const CATEGORIES = ['Лендинги', 'Веб-приложения', 'Боты/AI'];
 
@@ -37,68 +37,68 @@ export const GRADIENT_PRESETS = [
 
 export const DEFAULT_PROJECTS = [
   {
-    id: 'proj-novapay',
-    title: 'NovaPay Analytics',
+    id: 'proj-flask-store',
+    title: 'Flask Clothing Store',
     category: 'Веб-приложения',
     description:
-      'Финтех-панель аналитики транзакций и управления подписками в реальном времени. Включает интерактивные графики, экспорт отчетов и ролевую модель доступа.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
+      'Интернет-магазин одежды на Python (Flask) с авторизацией пользователей, админ-панелью, корзиной, оформлением заказов, управлением товарами и загрузкой изображений.',
+    stack: ['Python', 'Flask', 'HTML/CSS', 'SQLite'],
     imageUrl: '',
     gradient: GRADIENT_PRESETS[0].css,
-    demoUrl: 'https://example.com/novapay',
-    githubUrl: 'https://github.com/alex-dev/novapay-analytics',
+    demoUrl: '',
+    githubUrl: 'https://github.com/Vsesla/-Flask-Clothing-Store',
     createdAt: 1735000005000,
   },
   {
     id: 'proj-promptcraft',
-    title: 'PromptCraft AI Bot',
+    title: 'PromptCraft AI Bot (Демо-концепт)',
     category: 'Боты/AI',
     description:
-      'Интеллектуальный Telegram-бот и веб-кабинет для суммаризации PDF-документов, генерации промптов и автоматических ответов клиентам на базе LLM.',
-    stack: ['Python', 'Aiogram', 'OpenAI API', 'FastAPI', 'Redis'],
+      'Учебный демо-концепт Telegram-бота и веб-интерфейса для суммаризации текстов, генерации промптов и автоответов на базе LLM.',
+    stack: ['Python', 'Aiogram', 'OpenAI API', 'FastAPI'],
     imageUrl: '',
     gradient: GRADIENT_PRESETS[1].css,
-    demoUrl: 'https://t.me/promptcraft_demo',
-    githubUrl: 'https://github.com/alex-dev/promptcraft-ai',
+    demoUrl: '',
+    githubUrl: 'https://github.com/Vsesla',
     createdAt: 1735000004000,
   },
   {
     id: 'proj-aurastudio',
-    title: 'Aura Architecture',
+    title: 'Aura Studio Landing (Учебный концепт)',
     category: 'Лендинги',
     description:
-      'Имиджевый многосекционный лендинг для архитектурного бюро с плавными scroll-анимациями, интерактивной галереей объектов и формой расчёта проекта.',
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'GSAP'],
+      'Учебный концепт имиджевого лендинга для дизайн-студии с плавными scroll-анимациями, адаптивной сеткой и формой обратной связи.',
+    stack: ['HTML5', 'CSS3', 'JavaScript'],
     imageUrl: '',
     gradient: GRADIENT_PRESETS[2].css,
-    demoUrl: 'https://example.com/aura-studio',
-    githubUrl: 'https://github.com/alex-dev/aura-architecture',
+    demoUrl: '',
+    githubUrl: 'https://github.com/Vsesla',
     createdAt: 1735000003000,
   },
   {
     id: 'proj-taskflow',
-    title: 'TaskFlow Kanban',
+    title: 'TaskFlow Kanban (Учебный концепт)',
     category: 'Веб-приложения',
     description:
-      'Совместный таск-трекер для продуктовых команд с drag-and-drop досками, фильтрацией по спринтам, тёмной темой и мгновенной синхронизацией.',
-    stack: ['Vue 3', 'Vite', 'Supabase', 'Pinia'],
+      'Учебный концепт таск-трекера с досками задач, фильтрацией по статусам, тёмной темой и сохранением состояния в браузере.',
+    stack: ['JavaScript', 'CSS Grid', 'LocalStorage'],
     imageUrl: '',
     gradient: GRADIENT_PRESETS[4].css,
-    demoUrl: 'https://example.com/taskflow',
-    githubUrl: 'https://github.com/alex-dev/taskflow-kanban',
+    demoUrl: '',
+    githubUrl: 'https://github.com/Vsesla',
     createdAt: 1735000002000,
   },
   {
     id: 'proj-veloclub',
-    title: 'VeloClub Promo',
+    title: 'VeloClub Promo (Демо-концепт)',
     category: 'Лендинги',
     description:
-      'Яркий промо-сайт городского велошеринга с интерактивной картой станций, калькулятором абонементов и адаптацией под мобильные устройства.',
-    stack: ['Next.js', 'CSS Modules', 'Leaflet', 'TypeScript'],
+      'Демо-концепт промо-сайта городского велопроката с интерактивным выбором тарифов и полной адаптацией под мобильные устройства.',
+    stack: ['HTML5', 'CSS3', 'JavaScript'],
     imageUrl: '',
     gradient: GRADIENT_PRESETS[3].css,
-    demoUrl: 'https://example.com/veloclub',
-    githubUrl: 'https://github.com/alex-dev/veloclub-promo',
+    demoUrl: '',
+    githubUrl: 'https://github.com/Vsesla',
     createdAt: 1735000001000,
   },
 ];

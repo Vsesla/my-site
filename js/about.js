@@ -46,7 +46,7 @@ function recalculate() {
   const total = Math.round((basePrice + designPrice + extrasPrice) * urgencyMult);
   const totalDays = Math.max(3, Math.round((baseDays + designDays + extrasDays) * daysMult));
 
-  document.getElementById('calc-total-price').textContent = `${total.toLocaleString('ru-RU')} ₽`;
+  document.getElementById('calc-total-price').textContent = `${total.toLocaleString('ru-RU')} ₴`;
   document.getElementById('calc-total-days').textContent = `~${totalDays} дн.`;
 
   const summaryParts = [
