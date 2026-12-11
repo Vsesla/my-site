@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Управление проектами — Админ-панель</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+  </div>
+
+  <header id="site-header" class="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <!-- Auth Gate -->
+      <section id="admin-auth-section" class="glass-card admin-auth-wrap">
+        <span class="section-eyebrow">// Доступ</span>
+        <h1 style="font-size: 1.65rem; margin-bottom: 10px;">Вход в админ-панель</h1>
+        <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 20px;">
+          Введите пароль для управления проектами портфолио.
+          <br />
+          <span style="font-family: var(--font-mono); color: var(--accent-secondary);">Подсказка для теста: admin123</span>
+        </p>
+
+        <form id="admin-login-form">
+          <div class="form-group" id="auth-error-group">
+            <label class="form-label" for="admin-password">Пароль</label>
+            <input type="password" id="admin-password" class="form-control" placeholder="Введите пароль..." required />
+            <div class="form-error">Неверный пароль. Попробуйте: admin123</div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Войти</button>
+        </form>
+      </section>
+
+      <!-- Admin Dashboard -->
+      <section id="admin-dashboard" style="display: none;">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">// CMS Портфолио</span>
+            <h1 class="section-title">Управление проектами</h1>
+            <p class="section-subtitle">
+              Изменения сохраняются в localStorage и мгновенно отображаются на главной и странице проектов.
+            </p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="reset-demo-btn" class="btn btn-secondary btn-sm">Сбросить к демо-проектам</button>
+            <button type="button" id="admin-logout-btn" class="btn btn-danger btn-sm">Выйти</button>
+          </div>
+        </div>
+
+        <div class="admin-layout">
+          <!-- Project Form -->
+          <div class="glass-card" style="padding: 26px;">
+            <h2 id="form-heading" style="font-size: 1.25rem; margin-bottom: 18px;">Добавить проект</h2>
+            <form id="project-form">
+              <input type="hidden" id="edit-project-id" value="" />
+
+              <div class="form-group">
+                <label class="form-label" for="proj-title">Название проекта *</label>
+                <input type="text" id="proj-title" class="form-control" placeholder="Например, FinTech CRM" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="proj-category">Категория *</label>
+                <select id="proj-category" class="form-control" required>
+                  <option value="Веб-приложения">Веб-приложения</option>
+                  <option value="Лендинги">Лендинги</option>
+                  <option value="Боты/AI">Боты/AI</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="proj-desc">Описание *</label>
+                <textarea id="proj-desc" class="form-control" rows="3" placeholder="Краткое описание функционала и результата..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="proj-stack">Теги стека (через запятую)</label>
+                <input type="text" id="proj-stack" class="form-control" placeholder="React, TypeScript, Node.js" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="proj-image">Ссылка на изображение (необязательно)</label>
+                <input type="url" id="proj-image" class="form-control" placeholder="https://example.com/preview.jpg" />
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Или выберите градиентную обложку</span>
+                <div class="gradient-picker" id="gradient-picker"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="proj-demo">Ссылка на сайт / демо</label>
+                <input type="url" id="proj-demo" class="form-control" placeholder="https://example.com" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="proj-github">Ссылка на GitHub</label>
+                <input type="url" id="proj-github" class="form-control" placeholder="https://github.com/user/repo" />
+              </div>
+
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="submit" id="save-project-btn" class="btn btn-primary" style="flex: 1;">Сохранить проект</button>
+                <button type="button" id="cancel-edit-btn" class="btn btn-secondary" style="display: none;">Отмена</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Project List -->
+          <div class="glass-card" style="padding: 26px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+              <h2 style="font-size: 1.25rem;">Список проектов</h2>
+              <span id="admin-count" style="font-family: var(--font-mono); color: var(--text-secondary); font-size: 0.9rem;"></span>
+            </div>
+            <div class="admin-project-list" id="admin-project-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 440px; padding: 28px;" role="dialog" aria-modal="true">
+      <h3 id="confirm-title" style="font-size: 1.25rem; margin-bottom: 10px;">Подтверждение</h3>
+      <p id="confirm-message" style="color: var(--text-secondary); margin-bottom: 22px;"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-secondary btn-sm">Отмена</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger btn-sm">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

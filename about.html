@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Обо мне и услуги — Алексей Соколов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+  </div>
+
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <!-- Bio & Timeline -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">// Обо мне</span>
+            <h1 class="section-title">Опыт, подход и компетенции</h1>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card reveal" style="padding: 30px;">
+            <h2 style="font-size: 1.45rem; margin-bottom: 14px;">Привет! Я Алексей Соколов</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 14px;">
+              Занимаюсь веб-разработкой более 4 лет. Помогаю стартапам и бизнесу запускать цифровые продукты: от продающих лендингов до сложных SaaS-сервисов и AI-инструментов.
+            </p>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">
+              Люблю чистый модульный код, высокую производительность (Core Web Vitals 95+) и интерфейсы, которыми приятно пользоваться каждый день.
+            </p>
+            <div class="tags-list">
+              <span class="tag">Fullstack</span>
+              <span class="tag">UI/UX Design</span>
+              <span class="tag">AI Интеграции</span>
+              <span class="tag">Telegram Bots</span>
+              <span class="tag">Performance</span>
+            </div>
+          </div>
+
+          <div class="timeline reveal">
+            <div class="glass-card timeline-item">
+              <div class="timeline-date">2024 — Настоящее время</div>
+              <h3 style="font-size: 1.1rem; margin-bottom: 6px;">Senior Fullstack & AI Developer (Фриланс / Продукты)</h3>
+              <p style="color: var(--text-secondary); font-size: 0.92rem;">
+                Разработка веб-приложений, дашбордов и ботов с интеграцией LLM, платежей и аналитики под ключ.
+              </p>
+            </div>
+            <div class="glass-card timeline-item">
+              <div class="timeline-date">2022 — 2024</div>
+              <h3 style="font-size: 1.1rem; margin-bottom: 6px;">Frontend / Fullstack-разработчик в FinTech-студии</h3>
+              <p style="color: var(--text-secondary); font-size: 0.92rem;">
+                Создание клиентских кабинетов на React/TypeScript, проектирование дизайн-системы и API на Node.js.
+              </p>
+            </div>
+            <div class="glass-card timeline-item">
+              <div class="timeline-date">2021 — 2022</div>
+              <h3 style="font-size: 1.1rem; margin-bottom: 6px;">Junior Web Developer</h3>
+              <p style="color: var(--text-secondary); font-size: 0.92rem;">
+                Адаптивная вёрстка лендингов, анимации, интеграция CMS и оптимизация скорости загрузки.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Price Calculator -->
+    <section class="section" id="calculator" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">// Калькулятор услуг</span>
+            <h2 class="section-title">Оценка стоимости проекта</h2>
+            <p class="section-subtitle">
+              Выберите параметры будущего проекта — итоговая стоимость и примерные сроки пересчитаются мгновенно.
+            </p>
+          </div>
+        </div>
+
+        <div class="calculator-grid">
+          <div class="glass-card reveal" style="padding: 28px;">
+            <div class="calc-group">
+              <span class="calc-label">1. Тип проекта</span>
+              <div class="calc-options" id="calc-type">
+                <button type="button" class="calc-option active" data-price="35000" data-days="7" data-label="Лендинг">
+                  <strong>Лендинг</strong>
+                  <div style="font-size: 0.84rem; color: var(--text-secondary);">от 35 000 ₽</div>
+                </button>
+                <button type="button" class="calc-option" data-price="75000" data-days="18" data-label="Веб-приложение">
+                  <strong>Веб-приложение</strong>
+                  <div style="font-size: 0.84rem; color: var(--text-secondary);">от 75 000 ₽</div>
+                </button>
+                <button type="button" class="calc-option" data-price="45000" data-days="10" data-label="Telegram-бот / AI">
+                  <strong>Бот / AI-сервис</strong>
+                  <div style="font-size: 0.84rem; color: var(--text-secondary);">от 45 000 ₽</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">2. Дизайн</span>
+              <div class="calc-options" id="calc-design">
+                <button type="button" class="calc-option active" data-price="0" data-days="0" data-label="Готовый макет">
+                  <strong>Есть готовый макет</strong>
+                  <div style="font-size: 0.84rem; color: var(--text-secondary);">+ 0 ₽</div>
+                </button>
+                <button type="button" class="calc-option" data-price="20000" data-days="5" data-label="Уникальный UI/UX">
+                  <strong>Уникальный UI/UX</strong>
+                  <div style="font-size: 0.84rem; color: var(--text-secondary);">+ 20 000 ₽</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">3. Срочность</span>
+              <div class="calc-options" id="calc-urgency">
+                <button type="button" class="calc-option active" data-multiplier="1" data-days-mult="1" data-label="Стандартная">
+                  <strong>Стандартно</strong>
+                  <div style="font-size: 0.84rem; color: var(--text-secondary);">× 1.0</div>
+                </button>
+                <button type="button" class="calc-option" data-multiplier="1.35" data-days-mult="0.65" data-label="Срочно">
+                  <strong>Срочно (приоритет)</strong>
+                  <div style="font-size: 0.84rem; color: var(--text-secondary);">× 1.35</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-group" style="margin-bottom: 0;">
+              <span class="calc-label">4. Дополнительные опции</span>
+              <div class="calc-options" id="calc-extras">
+                <button type="button" class="calc-option" data-price="12000" data-days="3" data-label="Админ-панель">
+                  <strong>Админ-панель</strong>
+                  <div style="font-size: 0.84rem; color: var(--text-secondary);">+ 12 000 ₽</div>
+                </button>
+                <button type="button" class="calc-option" data-price="15000" data-days="3" data-label="AI-интеграция">
+                  <strong>AI / LLM API</strong>
+                  <div style="font-size: 0.84rem; color: var(--text-secondary);">+ 15 000 ₽</div>
+                </button>
+                <button type="button" class="calc-option" data-price="8000" data-days="2" data-label="Онлайн-оплата">
+                  <strong>Приём платежей</strong>
+                  <div style="font-size: 0.84rem; color: var(--text-secondary);">+ 8 000 ₽</div>
+                </button>
+                <button type="button" class="calc-option" data-price="7000" data-days="2" data-label="SEO и аналитика">
+                  <strong>SEO и аналитика</strong>
+                  <div style="font-size: 0.84rem; color: var(--text-secondary);">+ 7 000 ₽</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="glass-card calc-summary reveal">
+            <span class="section-eyebrow">// Итоговый расчёт</span>
+            <h3 style="font-size: 1.25rem;">Ориентировочная оценка</h3>
+            <div class="calc-price" id="calc-total-price">35 000 ₽</div>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 18px;">
+              Срок реализации: <strong id="calc-total-days" style="color: var(--text-primary);">~7 дн.</strong>
+            </p>
+            <div id="calc-breakdown" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 22px; border-top: 1px solid var(--border-color); padding-top: 14px;"></div>
+            <a href="contact.html" class="btn btn-primary" style="width: 100%;">Обсудить проект →</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module" src="js/about.js"></script>
+</body>
+</html>

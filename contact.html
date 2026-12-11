@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакты — Алексей Соколов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+  </div>
+
+  <header id="site-header" class="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-eyebrow">// Связаться</span>
+          <h1 class="section-title">Контакты</h1>
+          <p class="section-subtitle">
+            Напишите мне напрямую в удобный мессенджер или оставьте заявку через форму.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="glass-card copy-card">
+            <div>
+              <div style="font-size: 0.84rem; color: var(--text-secondary);">Email</div>
+              <div style="font-family: var(--font-mono); font-weight: 600;">alex.sokolov.dev@example.com</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy="alex.sokolov.dev@example.com">
+              Копировать
+            </button>
+          </div>
+
+          <div class="glass-card copy-card">
+            <div>
+              <div style="font-size: 0.84rem; color: var(--text-secondary);">Telegram</div>
+              <div style="font-family: var(--font-mono); font-weight: 600;">@alex_sokolov_dev</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy="@alex_sokolov_dev">
+              Копировать
+            </button>
+          </div>
+
+          <div class="glass-card" style="padding: 22px;">
+            <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Время ответа</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Обычно отвечаю в течение 1–2 часов в рабочее время (Пн–Пт, 10:00–20:00 МСК).
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card reveal" style="padding: 30px;">
+          <form id="contact-form" novalidate>
+            <div class="form-group" id="group-name">
+              <label class="form-label" for="contact-name">Ваше имя *</label>
+              <input type="text" id="contact-name" class="form-control" placeholder="Например, Иван" />
+              <div class="form-error">Введите имя (минимум 2 символа)</div>
+            </div>
+
+            <div class="form-group" id="group-email">
+              <label class="form-label" for="contact-email">Email или ник для связи *</label>
+              <input type="text" id="contact-email" class="form-control" placeholder="name@example.com или @username" />
+              <div class="form-error">Укажите корректный email или Telegram-ник (@...)</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-messenger">Предпочитаемый мессенджер</label>
+              <select id="contact-messenger" class="form-control">
+                <option value="Telegram">Telegram</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Email">Email</option>
+                <option value="Discord">Discord</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="group-message">
+              <label class="form-label" for="contact-message">Расскажите о задаче *</label>
+              <textarea id="contact-message" class="form-control" rows="4" placeholder="Кратко опишите идею, сроки или бюджет..."></textarea>
+              <div class="form-error">Сообщение должно содержать не менее 10 символов</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
+          </form>
+
+          <div id="contact-success" style="display: none; text-align: center; padding: 28px 12px;">
+            <div style="font-size: 2.5rem; margin-bottom: 10px;">✅</div>
+            <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Заявка отправлена!</h3>
+            <p id="contact-success-text" style="color: var(--text-secondary); margin-bottom: 20px;"></p>
+            <button type="button" class="btn btn-secondary btn-sm" id="contact-reset-btn">Отправить ещё</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module" src="js/contact.js"></script>
+</body>
+</html>

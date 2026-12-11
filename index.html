@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Алексей Соколов — Веб-разработчик | Портфолио</title>
+  <meta name="description" content="Портфолио Fullstack-разработчика: веб-приложения, лендинги, AI-боты и UI/UX дизайн." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+  </div>
+
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero-section">
+      <div class="hero-interactive-bg" id="hero-bg"></div>
+      <div class="hero-grid-pattern"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="status-dot"></span>
+          <span>Открыт для интересных проектов и сотрудничества</span>
+        </div>
+        <h1 class="hero-title">
+          Привет, я Алексей —<br />
+          <span class="hero-role-line">
+            <span id="typewriter-text">Fullstack-разработчик</span><span class="typewriter-cursor" aria-hidden="true"></span>
+          </span>
+        </h1>
+        <p class="hero-description">
+          Проектирую и разрабатываю быстрые веб-приложения, эстетичные интерфейсы и умных AI-ботов.
+          Совмещаю чистую архитектуру, внимание к деталям и современный визуальный стиль.
+        </p>
+        <div class="hero-cta">
+          <a href="projects.html" class="btn btn-primary">Смотреть проекты →</a>
+          <a href="about.html#calculator" class="btn btn-secondary">Рассчитать стоимость</a>
+          <a href="contact.html" class="btn btn-secondary">Связаться</a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-value">4+ года</div>
+            <div class="stat-label">Коммерческой разработки</div>
+          </div>
+          <div>
+            <div class="stat-value">35+</div>
+            <div class="stat-label">Запущенных проектов</div>
+          </div>
+          <div>
+            <div class="stat-value">99%</div>
+            <div class="stat-label">Фокус на UX и скорость</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">// Избранное</span>
+            <h2 class="section-title">Последние проекты</h2>
+            <p class="section-subtitle">
+              Три свежих кейса из общего хранилища портфолио. Нажмите на карточку для подробностей.
+            </p>
+          </div>
+          <a href="projects.html" class="btn btn-secondary">Все проекты →</a>
+        </div>
+
+        <div class="projects-grid" id="featured-projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tech Stack & Skills -->
+    <section class="section" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">// Технологии</span>
+            <h2 class="section-title">Стек и навыки</h2>
+            <p class="section-subtitle">
+              Фильтруйте по направлениям и кликайте на карточки, чтобы увидеть уровень владения и опыт.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-pills reveal" id="stack-filters">
+          <button type="button" class="filter-pill active" data-stack-cat="Все">Все</button>
+          <button type="button" class="filter-pill" data-stack-cat="Frontend">Frontend</button>
+          <button type="button" class="filter-pill" data-stack-cat="Backend">Backend</button>
+          <button type="button" class="filter-pill" data-stack-cat="AI & Tools">AI & Tools</button>
+        </div>
+
+        <div class="stack-grid" id="stack-grid"></div>
+
+        <div class="glass-card stack-detail-panel reveal" id="stack-detail-panel">
+          <div>
+            <div class="section-eyebrow" id="stack-detail-cat">Frontend</div>
+            <h3 id="stack-detail-title" style="font-size: 1.25rem; margin-bottom: 4px;">TypeScript & React</h3>
+            <p id="stack-detail-desc" style="color: var(--text-secondary); font-size: 0.94rem;">
+              Кликните по любой технологии выше, чтобы посмотреть детали практического применения.
+            </p>
+          </div>
+          <div style="text-align: right;">
+            <div class="stat-value" id="stack-detail-exp" style="font-size: 1.4rem;">4 года</div>
+            <div class="stat-label" id="stack-detail-level">Уровень: 95%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
