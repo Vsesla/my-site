@@ -13,7 +13,16 @@ import { initLayout, showToast } from './main.js';
 initLayout('admin');
 
 const AUTH_KEY = 'portfolio_admin_auth';
-const ADMIN_PASSWORD = 'admin123';
+const ADMIN_PASSWORD_HASH =
+  '3aea9ec85444ba8890124af7dd772e3113ce9d6ba17ece958c2b61c162700747';
+
+async function hashPassword(password) {
+  const data = new TextEncoder().encode(password);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
 
 const authSection = document.getElementById('admin-auth-section');
 const dashboardSection = document.getElementById('admin-dashboard');
@@ -30,9 +39,10 @@ function updateAuthUI() {
   }
 }
 
-loginForm?.addEventListener('submit', (e) => {
+loginForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (passwordInput.value === ADMIN_PASSWORD) {
+  const enteredHash = await hashPassword(passwordInput.value);
+  if (enteredHash === ADMIN_PASSWORD_HASH) {
     authErrorGroup.classList.remove('has-error');
     sessionStorage.setItem(AUTH_KEY, '1');
     passwordInput.value = '';
